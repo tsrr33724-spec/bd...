@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Identifying Pagaall 😈</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: monospace;
+}
+
+body{
+  background:#0d0d0d;
+  color:#00ffcc;
+  text-align:center;
+  overflow:hidden;
+}
+
+.slide{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  position:relative;
+}
+
+button{
+  margin:10px;
+  padding:12px 22px;
+  border:1px solid #00ffcc;
+  background:#1a1a1a;
+  color:#00ffcc;
+  cursor:pointer;
+  border-radius:5px;
+  font-size:16px;
+  position:relative;
+  transition:0.2s;
+}
+
+button:hover{
+  background:#00ffcc;
+  color:black;
+}
+
+#game,#loading,#final{
+  display:none;
+}
+
+#final{
+  background:linear-gradient(135deg,#ffb347,#ff6f91);
+  color:white;
+  font-size:22px;
+}
+
+/* LOADER */
+.loader{
+  border:6px solid #222;
+  border-top:6px solid #00ffcc;
+  border-radius:50%;
+  width:60px;
+  height:60px;
+  animation:spin 1s linear infinite;
+  margin:20px;
+}
+
+@keyframes spin{
+  0%{ transform:rotate(0deg); }
+  100%{ transform:rotate(360deg); }
+}
+
+.identity-img{
+  width:240px;
+  border-radius:15px;
+  margin-top:20px;
+  box-shadow:0 0 25px #00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div class="slide" id="start">
+  <h1>⚠ Identity Verification Required ⚠</h1>
+  <h2>Subject: ATIFF PAAGAALLL</h2>
+  <button onclick="startGame()">Begin Scan 😈</button>
+</div>
+
+<!-- GAME -->
+<div class="slide" id="game">
+  <h2>Whose Birthday Is Today? 🎂</h2>
+
+  <button onclick="wrong()">ATIIF PAAGAAL</button>
+  <button onclick="wrong()">PAAGAALL</button>
+  <button id="correctBtn">PAGAAL ATTIFF</button>
+  <button onclick="wrong()">ATIF HUSSAIN</button>
+</div>
+
+<!-- LOADING -->
+<div class="slide" id="loading">
+  <h2>Scanning Identity...</h2>
+  <div class="loader"></div>
+
+  <!-- IMAGE -->
+  <img src="atif.jpg" class="identity-img">
+
+  <h1 style="margin-top:20px;">✅ IDENTITTY MATCHED ✅</h1>
+</div>
+
+<!-- FINAL -->
+<div class="slide" id="final">
+  <h1>🎉 HAPIIEE BIRRTHHDAYY ATIIFF 🎉</h1>
+  <p style="margin-top:20px;">
+  you're not not teen anymore 😂🔥 <br><br>
+  stay mad , stay as you 😈 <br><br>
+  cheers to a new year ,filled with happiness, love & peace 💖
+  </p>
+</div>
+
+<script>
+
+let moving = true;
+let correctBtn = document.getElementById("correctBtn");
+
+function startGame(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("game").style.display="flex";
+
+  let moveInterval = setInterval(()=>{
+    correctBtn.style.position="absolute";
+    correctBtn.style.top = Math.random()*80 + "%";
+    correctBtn.style.left = Math.random()*80 + "%";
+  },200);
+
+  setTimeout(()=>{
+    clearInterval(moveInterval);
+    moving=false;
+  },2000);
+}
+
+function wrong(){
+  alert("🚨 THEFT DETECTED 🚨\nToo much PAAGAL activity detected!");
+}
+
+correctBtn.onclick = function(){
+  if(moving) return;
+
+  document.getElementById("game").style.display="none";
+  document.getElementById("loading").style.display="flex";
+
+  setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    document.getElementById("final").style.display="flex";
+
+    confetti({
+      particleCount:400,
+      spread:180,
+      origin:{y:0.6}
+    });
+
+  },3000);
+}
+
+</script>
+
+</body>
+</html>
